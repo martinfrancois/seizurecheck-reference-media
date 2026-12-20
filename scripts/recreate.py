@@ -19,7 +19,7 @@ from pathlib import Path
 from clipfacts import FFMPEG, ffmpeg_version, load_manifest, sha3_256_file
 
 # Wikimedia asks automated clients for a descriptive User-Agent.
-USER_AGENT = "pse-reference-media-recreate/1 (+https://github.com/martinfrancois/pse-reference-media)"
+USER_AGENT = "seizurecheck-reference-media-recreate/1 (+https://github.com/martinfrancois/seizurecheck-reference-media)"
 MAX_SOURCE_BYTES = 2 * 1024**3
 
 
