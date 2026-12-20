@@ -1,0 +1,87 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":rebaseStalePrs"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "automergeType": "pr",
+  "ignoreTests": false,
+  "internalChecksFilter": "strict",
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "statusCheckWhen": {
+    "minimumReleaseAge": "never"
+  },
+  "pinDigests": true,
+  "platformAutomerge": false,
+  "rangeStrategy": "pin",
+  "dependencyDashboardApproval": false,
+  "prConcurrentLimit": 0,
+  "branchConcurrentLimit": 0,
+  "separateMajorMinor": true,
+  "separateMultipleMajor": true,
+  "separateMinorPatch": false,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": [
+      "security"
+    ],
+    "minimumReleaseAge": null,
+    "schedule": [],
+    "updateNotScheduled": true,
+    "groupName": null,
+    "groupSlug": null
+  },
+  "pip-compile": {
+    "description": "uv pip compile writes requirements.txt from requirements.in, with a hash for every package. Renovate edits requirements.in and reruns the command in the header of requirements.txt. That command has no --exclude-newer: Renovate reruns it unchanged, so a fixed cutoff date would make every update fail to resolve, security fixes included. minimumReleaseAge holds back the direct updates instead.",
+    "managerFilePatterns": [
+      "/(^|/)requirements\\.txt$/"
+    ],
+    "lockFileMaintenance": {
+      "description": "Re-resolves requirements.txt so the packages jsonschema pulls in (attrs, referencing, rpds-py, jsonschema-specifications) get updates too, since no other rule reaches them. Not automerged: Renovate does not apply minimumReleaseAge here and uv has no release-age gate of its own in this setup, so a person reads the diff.",
+      "automerge": false
+    }
+  },
+  "pip_requirements": {
+    "description": "requirements.txt belongs to the pip-compile manager. This manager would read it too and offer each transitive pin as a separate update.",
+    "enabled": false
+  },
+  "packageRules": [
+    {
+      "description": "Merge eligible non-major updates after checks pass; keep unrelated dependencies separate.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Major updates require human review.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false,
+      "addLabels": [
+        "major update"
+      ]
+    },
+    {
+      "description": "Hold ffmpeg and Python in mise.toml where they are. recreate.py rebuilds the clips byte for byte only with the ffmpeg build that cut them and that manifest.json records, conda-forge ffmpeg 8.1.2 under Python 3.13. Moving either is a deliberate change: recut or re-verify the clips and update manifest.json and the README in the same pull request.",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchDepNames": [
+        "python",
+        "conda:ffmpeg"
+      ],
+      "enabled": false
+    }
+  ]
+}
