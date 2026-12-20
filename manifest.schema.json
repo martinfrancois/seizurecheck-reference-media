@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/martinfrancois/pse-reference-media/manifest.schema.json",
+  "$id": "https://github.com/martinfrancois/seizurecheck-reference-media/manifest.schema.json",
   "title": "Reference clip manifest",
   "description": "One entry per file in clips/: where it came from, under which licence, how it was cut and what ffprobe reports about it.",
   "type": "object",

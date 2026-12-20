@@ -1,4 +1,4 @@
-# pse-reference-media
+# seizurecheck-reference-media
 
 Short, silent excerpts of openly licensed video, each with its licence, credit, source and an
 exact technical description. The clips are ordinary footage that a checker for photosensitive
