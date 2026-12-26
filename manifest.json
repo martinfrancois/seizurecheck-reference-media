@@ -335,6 +335,95 @@
       }
     },
     {
+      "file": "clips/tears-of-steel-robots-bridge-1080p.mov",
+      "sha3_256": "6662ec4ef7ef7701e8e8adcf1c597ffde5b9159cea55e5d4142bfd51d3982944",
+      "size": 6591768,
+      "title": "Tears of Steel",
+      "author": "Blender Foundation",
+      "note": "Live action with animation: robots run onto a bridge in a dark hall while the camera slowly pulls back. Much fine detail moves for the whole clip. The last frame is black, where the film cuts to black.",
+      "covers": [
+        "live action",
+        "dark scene",
+        "fine detail in motion",
+        "24 fps",
+        "1080p (1920x800)"
+      ],
+      "licence": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/",
+        "statement_url": "https://mango.blender.org/sharing/",
+        "other_statements": [
+          "https://download.blender.org/demo/movies/ToS/copyright.txt"
+        ],
+        "read_on": "2026-12-26",
+        "attribution": "(CC) Blender Foundation | mango.blender.org",
+        "changes": "Excerpt of 8 s from 580 s, video copied without re-encoding into a new QuickTime file; audio removed; metadata removed."
+      },
+      "source": {
+        "url": "https://download.blender.org/demo/movies/ToS/tears_of_steel_1080p.mov.zip",
+        "page": "https://mango.blender.org/download/",
+        "file_name": "tears_of_steel_1080p.mov.zip",
+        "size": 583774281,
+        "sha3_256": "0891246ddb35e86a1858176bc77a361b8c42b6de7a35e7638d44388b90c065b4",
+        "archive_member": {
+          "name": "tears_of_steel_1080p.mov",
+          "size": 583774083,
+          "sha3_256": "a3c35e277c7798cb4d2b53fbea76fe794d25d94602a935a2af883813a30a6843"
+        }
+      },
+      "cut": {
+        "method": "stream-copy",
+        "start": "580.000000",
+        "duration": "8.000000",
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "580.000000",
+          "-i",
+          "{input}",
+          "-t",
+          "8.000000",
+          "-map",
+          "0:v:0",
+          "-c",
+          "copy",
+          "-copypriorss",
+          "0",
+          "-map_metadata",
+          "-1",
+          "-map_chapters",
+          "-1",
+          "-fflags",
+          "+bitexact",
+          "{output}"
+        ],
+        "ffmpeg_version": "8.1.2"
+      },
+      "video_stream": 0,
+      "facts": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "h264",
+        "profile": "Main",
+        "width": 1920,
+        "height": 800,
+        "sample_aspect_ratio": "1:1",
+        "frame_rate": "24/1",
+        "average_frame_rate": "24/1",
+        "scan": "progressive",
+        "pixel_format": "yuv420p",
+        "bit_depth": 8,
+        "color_primaries": null,
+        "color_transfer": null,
+        "color_matrix": null,
+        "color_range": null,
+        "frame_count": 192,
+        "duration": "8.000000"
+      }
+    },
+    {
       "file": "clips/sintel-cave-dark.mkv",
       "sha3_256": "64a1711b0465fa0c4b3d39323cfcc3cf2313afe8003684eba7df0fd409d8bb76",
       "size": 5699003,
