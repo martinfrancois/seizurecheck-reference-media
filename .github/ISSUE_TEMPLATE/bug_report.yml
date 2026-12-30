@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a problem with a clip, its manifest entry or a verification script.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: Which clip or script is affected, what you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Evidence or reproduction
+      description: Source link, licence detail or command output showing the issue.
